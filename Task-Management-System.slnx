@@ -2,4 +2,5 @@
   <Project Path="TaskManagementBusinessLogic/TaskManagementBusinessLogic.csproj" Id="c7f739b6-6e92-46d0-9e6d-ae739fe04fa0" />
   <Project Path="TaskManagementDataLayer/TaskManagementDataLayer.csproj" Id="aa0fef7d-d914-42f6-beb7-d4a37e60c788" />
   <Project Path="TaskManagementSystem.csproj" />
+  <Project Path="TaskManagementWindowsForms/TaskManagementWindowsForms.csproj" Id="b4b7c0ac-ddf0-4d85-8c2c-c70e229e4cf3" />
 </Solution>
