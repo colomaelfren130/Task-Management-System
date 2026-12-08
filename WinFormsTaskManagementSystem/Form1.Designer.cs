@@ -276,6 +276,7 @@
             MainMenuStrip = menuStrip1;
             Name = "MainMenu";
             Text = "Main Menu";
+            FormClosing += MainMenu_FormClosing;
             Load += Form1_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

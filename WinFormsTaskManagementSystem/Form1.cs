@@ -41,6 +41,21 @@ namespace WinFormsTaskManagementSystem
             ShowTime();                       
         }
 
+        private void MainMenu_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult answer = MessageBox.Show(
+               "Do you really want to exit?",
+               "Confirm Exit",
+               MessageBoxButtons.YesNo,
+               MessageBoxIcon.Question);
+
+            if (answer == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
+
+        }
+
         private void OpenFile(object? sender, EventArgs e)
         {
             if (!ConfirmDiscardOrSave()) return;
