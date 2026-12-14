@@ -8,10 +8,26 @@ namespace WinFormsTaskManagementSystem
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            do
+            {
+                UserStore.LogoutRequested = false;
+
+                using (LoginForm login = new LoginForm())
+                {
+                    if (login.ShowDialog() != DialogResult.OK) return;
+                }
+
+                UserStore.Logout();
+
+            } while (UserStore.LogoutRequested);
+        https://aka.ms/applicationconfiguration.
             Application.Run(new MainMenu());
+         
+
+
+
         }
     }
 }
+
