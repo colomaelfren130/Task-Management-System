@@ -27,7 +27,7 @@ namespace WinFormsTaskManagementSystem
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-           
+
             bool valid = true;
             if (username == "")
             {
@@ -41,16 +41,16 @@ namespace WinFormsTaskManagementSystem
             }
             if (!valid) return;
 
-           
+
             try
             {
                 if (UserStore.Login(username, password))
                 {
-                    DialogResult = DialogResult.OK;   
+                    DialogResult = DialogResult.OK;
                 }
                 else
                 {
-                   
+
                     MessageBox.Show("Incorrect username or password.", "Login Failed",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPassword.Clear();
@@ -65,7 +65,7 @@ namespace WinFormsTaskManagementSystem
         }
 
 
-    
+
 
         private void chkShowPassword_CheckedChanged_1(object sender, EventArgs e)
         {
@@ -78,12 +78,18 @@ namespace WinFormsTaskManagementSystem
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
                 {
-                    
+
                     txtUsername.Text = form.NewUsername;
                     txtPassword.Clear();
                     txtPassword.Focus();
                 }
             }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;   
+            Close();
         }
     }
 

@@ -39,13 +39,15 @@
             errorProvider = new ErrorProvider(components);
             chkShowPassword = new CheckBox();
             lnkSignUp = new LinkLabel();
+            pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(268, 278);
+            btnLogin.Location = new Point(250, 272);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(94, 29);
             btnLogin.TabIndex = 0;
@@ -55,12 +57,13 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(377, 278);
+            btnCancel.Location = new Point(366, 272);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(94, 29);
             btnCancel.TabIndex = 1;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // txtUsername
             // 
@@ -106,7 +109,7 @@
             // chkShowPassword
             // 
             chkShowPassword.AutoSize = true;
-            chkShowPassword.Location = new Point(250, 230);
+            chkShowPassword.Location = new Point(250, 234);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(132, 24);
             chkShowPassword.TabIndex = 6;
@@ -117,7 +120,7 @@
             // lnkSignUp
             // 
             lnkSignUp.AutoSize = true;
-            lnkSignUp.Location = new Point(300, 310);
+            lnkSignUp.Location = new Point(414, 234);
             lnkSignUp.Name = "lnkSignUp";
             lnkSignUp.Size = new Size(130, 20);
             lnkSignUp.TabIndex = 7;
@@ -125,11 +128,23 @@
             lnkSignUp.Text = "Create an Account";
             lnkSignUp.LinkClicked += lnkSignUp_LinkClicked_1;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.task_icon_1024;
+            pictureBox1.Location = new Point(22, 12);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(60, 60);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 8;
+            pictureBox1.TabStop = false;
+            // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.GradientActiveCaption;
             ClientSize = new Size(800, 450);
+            Controls.Add(pictureBox1);
             Controls.Add(lnkSignUp);
             Controls.Add(chkShowPassword);
             Controls.Add(label2);
@@ -143,6 +158,7 @@
             Load += LoginForm_Load;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -159,5 +175,6 @@
         private ErrorProvider errorProvider;
         private LinkLabel lnkSignUp;
         private CheckBox chkShowPassword;
+        private PictureBox pictureBox1;
     }
 }

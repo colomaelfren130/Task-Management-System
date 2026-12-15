@@ -19,7 +19,7 @@ namespace WinFormsTaskManagementSystem
             InitializeComponent();
         }
 
- 
+
 
 
 
@@ -64,11 +64,11 @@ namespace WinFormsTaskManagementSystem
 
             return valid;
         }
-       
+
 
         private void btnSignUp_Click_1(object sender, EventArgs e)
         {
-            if (!ValidateInput()) return;   
+            if (!ValidateInput()) return;
 
             string username = txtUsername.Text.Trim();
 
@@ -100,6 +100,12 @@ namespace WinFormsTaskManagementSystem
             bool hide = !chkShowPassword.Checked;
             txtPassword.UseSystemPasswordChar = hide;
             txtConfirmPassword.UseSystemPasswordChar = hide;
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;  
+            Close();
         }
     }
 }

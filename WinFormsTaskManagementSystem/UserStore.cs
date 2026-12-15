@@ -16,35 +16,42 @@ namespace WinFormsTaskManagementSystem
             "TaskManagementSystem");
         private static readonly string filePath = Path.Combine(folderPath, "users.json");
 
-        // Who is logged in right now (MainForm can read these)
+        
         public static string? CurrentUsername { get; private set; }
         public static string? CurrentFullName { get; private set; }
 
-        // Set to true by MainForm's Logout so Program.cs knows to show the login form again
+       
         public static bool LogoutRequested { get; set; }
 
-        // ---------- JSON: load and save (same pattern as your task file) ----------
+        
 
         public static string GetFilePath() => filePath;
 
         public static List<User> LoadUsers()
         {
-            if (!File.Exists(filePath)) return new List<User>();   // first run: no users yet
+            if (!File.Exists(filePath)) return new List<User>(); 
 
             string json = File.ReadAllText(filePath);
             List<User>? loaded = JsonSerializer.Deserialize<List<User>>(json);
             return loaded ?? new List<User>();
+
+            using SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*";
+            dialog.FileName = "users.json";
+            
+
+           
         }
 
         private static void SaveUsers(List<User> users)
         {
-            Directory.CreateDirectory(folderPath);                 // does nothing if it already exists
+            Directory.CreateDirectory(folderPath);                 
             var options = new JsonSerializerOptions { WriteIndented = true };
             string json = JsonSerializer.Serialize(users, options);
             File.WriteAllText(filePath, json);
         }
 
-        // ---------- Sign up ----------
+      
 
         public static bool UsernameExists(string username)
         {
@@ -58,11 +65,10 @@ namespace WinFormsTaskManagementSystem
             if (users.Any(u => u.Username.Equals(username, StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidOperationException("That username is already taken.");
 
-            byte[] salt = RandomNumberGenerator.GetBytes(16);      // random "extra ingredient"
-
+            byte[] salt = RandomNumberGenerator.GetBytes(16);     
             users.Add(new User
             {
-                Id = users.Count == 0 ? 1 : users.Max(u => u.Id) + 1,   // highest Id + 1, like your tasks
+                Id = users.Count == 0 ? 1 : users.Max(u => u.Id) + 1,   
                 FullName = fullName,
                 Username = username,
                 Salt = Convert.ToBase64String(salt),
@@ -73,7 +79,7 @@ namespace WinFormsTaskManagementSystem
             SaveUsers(users);
         }
 
-        // ---------- Login ----------
+      
 
         public static bool Login(string username, string password)
         {
@@ -82,7 +88,6 @@ namespace WinFormsTaskManagementSystem
 
             if (user == null) return false;
 
-            // Scramble the typed password the same way, then compare with the saved scramble
             byte[] salt = Convert.FromBase64String(user.Salt);
             byte[] attempt = Convert.FromBase64String(HashPassword(password, salt));
             byte[] saved = Convert.FromBase64String(user.PasswordHash);
@@ -100,7 +105,7 @@ namespace WinFormsTaskManagementSystem
             CurrentFullName = null;
         }
 
-        // ---------- Password scrambling ----------
+   
 
         private static string HashPassword(string password, byte[] salt)
         {

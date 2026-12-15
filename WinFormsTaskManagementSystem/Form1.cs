@@ -38,8 +38,12 @@ namespace WinFormsTaskManagementSystem
             tmr_Clock_Tick.Interval = 1000;          
             tmr_Clock_Tick.Start();                 
 
-            ShowTime();                       
+            ShowTime();            
+            
         }
+
+
+
 
         private void MainMenu_FormClosing(object sender, FormClosingEventArgs e)
         {

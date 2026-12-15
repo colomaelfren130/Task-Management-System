@@ -54,9 +54,11 @@
             tslStatus = new Label();
             label1 = new Label();
             tmr_Clock_Tick = new System.Windows.Forms.Timer(components);
+            pictureBox1 = new PictureBox();
             menuStrip1.SuspendLayout();
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTasks).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // menuStrip1
@@ -65,7 +67,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1, mnuAbout, helpToolStripMenuItem1 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(945, 28);
+            menuStrip1.Size = new Size(882, 28);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -123,7 +125,7 @@
             toolStrip1.Items.AddRange(new ToolStripItem[] { tsbAddTask, tsbUpdateTask, tsbDeleteTask, tsbSaveTask });
             toolStrip1.Location = new Point(0, 28);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new Size(945, 27);
+            toolStrip1.Size = new Size(882, 27);
             toolStrip1.TabIndex = 1;
             toolStrip1.Text = "toolStrip1";
             // 
@@ -169,6 +171,7 @@
             dgvTasks.AllowUserToAddRows = false;
             dgvTasks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTasks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTasks.BackgroundColor = SystemColors.ActiveCaption;
             dgvTasks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTasks.Location = new Point(6, 129);
             dgvTasks.MultiSelect = false;
@@ -176,13 +179,13 @@
             dgvTasks.ReadOnly = true;
             dgvTasks.RowHeadersWidth = 51;
             dgvTasks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTasks.Size = new Size(927, 219);
+            dgvTasks.Size = new Size(864, 258);
             dgvTasks.TabIndex = 2;
             // 
             // tslCount
             // 
             tslCount.AutoSize = true;
-            tslCount.Location = new Point(112, 411);
+            tslCount.Location = new Point(106, 403);
             tslCount.Name = "tslCount";
             tslCount.Size = new Size(17, 20);
             tslCount.TabIndex = 4;
@@ -191,7 +194,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(788, 485);
+            label2.Location = new Point(677, 524);
             label2.Name = "label2";
             label2.Size = new Size(49, 20);
             label2.TabIndex = 5;
@@ -200,7 +203,7 @@
             // lblTime
             // 
             lblTime.AutoSize = true;
-            lblTime.Location = new Point(843, 485);
+            lblTime.Location = new Point(732, 524);
             lblTime.Name = "lblTime";
             lblTime.Size = new Size(63, 20);
             lblTime.TabIndex = 6;
@@ -208,8 +211,9 @@
             // 
             // cboFilterCategory
             // 
+            cboFilterCategory.BackColor = SystemColors.Window;
             cboFilterCategory.FormattingEnabled = true;
-            cboFilterCategory.Location = new Point(125, 73);
+            cboFilterCategory.Location = new Point(148, 73);
             cboFilterCategory.Name = "cboFilterCategory";
             cboFilterCategory.Size = new Size(151, 28);
             cboFilterCategory.TabIndex = 7;
@@ -250,17 +254,29 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 411);
+            label1.Location = new Point(6, 403);
             label1.Name = "label1";
             label1.Size = new Size(94, 20);
             label1.TabIndex = 12;
             label1.Text = "No. of Tasks: ";
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.task_icon_1024;
+            pictureBox1.Location = new Point(801, 58);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(60, 60);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 13;
+            pictureBox1.TabStop = false;
+            // 
             // MainMenu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(945, 514);
+            BackColor = SystemColors.GradientActiveCaption;
+            ClientSize = new Size(882, 553);
+            Controls.Add(pictureBox1);
             Controls.Add(label1);
             Controls.Add(tslStatus);
             Controls.Add(label4);
@@ -275,6 +291,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "MainMenu";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Main Menu";
             FormClosing += MainMenu_FormClosing;
             Load += Form1_Load;
@@ -283,6 +300,7 @@
             toolStrip1.ResumeLayout(false);
             toolStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTasks).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -313,5 +331,6 @@
         private Label tslStatus;
         private Label label1;
         private System.Windows.Forms.Timer tmr_Clock_Tick;
+        private PictureBox pictureBox1;
     }
 }

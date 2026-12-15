@@ -59,5 +59,15 @@ namespace WinFormsTaskManagementSystem.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap task_icon_1024 {
+            get {
+                object obj = ResourceManager.GetObject("task_icon_1024", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }
