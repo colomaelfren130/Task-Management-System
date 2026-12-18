@@ -8,6 +8,7 @@ using System.Windows.Forms;
 
 namespace WinFormsTaskManagementSystem
 {
+    
     public partial class AddTaskForm : Form
     {
         public static readonly string[] Categories =
@@ -62,7 +63,7 @@ namespace WinFormsTaskManagementSystem
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!ValidateInput()) return;   
+            if (!ValidateInput()) return;     
 
             tasks.Date = dtpDate.Value.Date;
             tasks.Description = txtDescription.Text.Trim();
@@ -70,6 +71,11 @@ namespace WinFormsTaskManagementSystem
             tasks.Notes = txtNotes.Text.Trim();
 
             this.DialogResult = DialogResult.OK;   
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
 
         private void AddTaskForm_Load(object sender, EventArgs e)

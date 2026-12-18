@@ -4,9 +4,8 @@ namespace WinFormsTaskManagementSystem
 {
     public partial class MainMenu : Form
     {
-        private readonly List<TaskItem> tasks = new();
-        private string? currentFile = null;
-        private bool isDirty = false;
+
+        private List<TaskItem> tasks = new();
 
         public MainMenu()
         {
@@ -16,34 +15,27 @@ namespace WinFormsTaskManagementSystem
             cboFilterCategory.Items.AddRange(AddTaskForm.Categories);
             cboFilterCategory.SelectedIndex = 0;
 
-           
             tsbUpdateTask.Click += EditTask;
             tsbDeleteTask.Click += DeleteTask;
-            tsbSaveTask.Click += SaveFile;
-            mnuOpen.Click += OpenFile;
-            mnuSave.Click += SaveFile;
             mnuAbout.Click += ShowAbout;
             mnuExit.Click += (s, e) => Close();
 
             cboFilterCategory.SelectedIndexChanged += (s, e) => RefreshGrid();
             txtSearch.TextChanged += (s, e) => RefreshGrid();
 
+            LoadTasks();
             RefreshGrid();
             UpdateTitle();
-            
+
             tmr_Clock_Tick.Tick -= tmrClock_Tick;
             tmr_Clock_Tick.Tick -= tmrClock_Tick1;
-            tmr_Clock_Tick.Tick += tmrClock_Tick;    
+            tmr_Clock_Tick.Tick += tmrClock_Tick;
 
-            tmr_Clock_Tick.Interval = 1000;          
-            tmr_Clock_Tick.Start();                 
+            tmr_Clock_Tick.Interval = 1000;
+            tmr_Clock_Tick.Start();
 
-            ShowTime();            
-            
+            ShowTime();
         }
-
-
-
 
         private void MainMenu_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -57,63 +49,56 @@ namespace WinFormsTaskManagementSystem
             {
                 e.Cancel = true;
             }
-
         }
 
-        private void OpenFile(object? sender, EventArgs e)
+
+        private void LoadTasks()
         {
-            if (!ConfirmDiscardOrSave()) return;
-
-            using OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*";
-            if (dialog.ShowDialog(this) != DialogResult.OK) return;
-
             try
             {
-                string json = File.ReadAllText(dialog.FileName);
-                List<TaskItem>? loaded = JsonSerializer.Deserialize<List<TaskItem>>(json);
-
-                tasks.Clear();
-                if (loaded != null) tasks.AddRange(loaded);
-
-                currentFile = dialog.FileName;
-                isDirty = false;
-
-                UpdateTitle();
-                RefreshGrid();  
-                tslStatus.Text = $"Opened {tasks.Count} task(s).";
+                using var db = new AppDbContext();
+                tasks = db.Tasks.ToList();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not open the file.\n" + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                tasks = new List<TaskItem>();
+                MessageBox.Show("Could not load the tasks.\n" + (ex.InnerException?.Message ?? ex.Message),
+                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private bool ConfirmDiscardOrSave()
+
+        private bool RunDb(Action<AppDbContext> change)
         {
-            if (!isDirty) return true;
-
-            DialogResult answer = MessageBox.Show(
-                "You have unsaved changes. Save them first?", "Unsaved Changes",
-                MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
-
-            if (answer == DialogResult.Yes) return SaveToCurrent();
-            if (answer == DialogResult.No) return true;
-            return false;
+            try
+            {
+                using var db = new AppDbContext();
+                change(db);
+                db.SaveChanges();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not save the change.\n" + (ex.InnerException?.Message ?? ex.Message),
+                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
+
+
 
         private void AddTask(object? sender, EventArgs e)
         {
+            TaskItem newTask;
             using (AddTaskForm form = new AddTaskForm())
             {
                 if (form.ShowDialog(this) != DialogResult.OK) return;
-
-                TaskItem newTask = form.GetTask();
-                newTask.Id = tasks.Count == 0 ? 1 : tasks.Max(x => x.Id) + 1;
-                tasks.Add(newTask);
+                newTask = form.GetTask();
             }
-            MarkDirty();
+
+            if (!RunDb(db => db.Tasks.Add(newTask))) return;
+
+            LoadTasks();
             RefreshGrid();
             tslStatus.Text = "Task added.";
         }
@@ -128,14 +113,18 @@ namespace WinFormsTaskManagementSystem
                 return;
             }
 
+            TaskItem updated;
             using (AddTaskForm form = new AddTaskForm(selected))
             {
-                
                 if (form.ShowDialog(this) != DialogResult.OK) return;
+                updated = form.GetTask();
             }
-            MarkDirty();
+
+            bool saved = RunDb(db => db.Tasks.Update(updated));   
+
+            LoadTasks();
             RefreshGrid();
-            tslStatus.Text = "Task updated.";
+            if (saved) tslStatus.Text = "Task updated.";
         }
 
         private void DeleteTask(object? sender, EventArgs e)
@@ -153,53 +142,11 @@ namespace WinFormsTaskManagementSystem
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (answer != DialogResult.Yes) return;
 
-            tasks.Remove(selected);
-            MarkDirty();
+            if (!RunDb(db => db.Tasks.Remove(selected))) return;
+
+            LoadTasks();
             RefreshGrid();
             tslStatus.Text = "Task deleted.";
-        }
-
-        private void SaveFile(object? sender, EventArgs e)
-        {
-            SaveToCurrent();
-        }
-
-        private bool SaveToCurrent()
-        {
-            if (currentFile == null) return SaveAs();
-            return WriteFile(currentFile);
-        }
-
-        private bool SaveAs()
-        {
-            using SaveFileDialog dialog = new SaveFileDialog();
-            dialog.Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*";
-            dialog.FileName = "Tasks.json";
-            if (dialog.ShowDialog(this) != DialogResult.OK) return false;   
-
-            return WriteFile(dialog.FileName);
-        }
-
-        private bool WriteFile(string path)
-        {
-            try
-            {
-                var options = new JsonSerializerOptions { WriteIndented = true };
-                string json = JsonSerializer.Serialize(tasks, options);
-                File.WriteAllText(path, json);
-
-                currentFile = path;
-                isDirty = false;           
-                UpdateTitle();
-                tslStatus.Text = $"Saved {tasks.Count} task(s) to {Path.GetFileName(path)}.";
-                return true;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not save the file.\n" + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
         }
 
         private void ShowAbout(object? sender, EventArgs e)
@@ -209,27 +156,25 @@ namespace WinFormsTaskManagementSystem
                 "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+
         private void UpdateSummary()
         {
             var shown = dgvTasks.DataSource as List<TaskItem> ?? new List<TaskItem>();
-            tslCount.Text = $"{tasks.Count} records";
+            tslCount.Text = $"{shown.Count} of {tasks.Count} records";
         }
 
         private void RefreshGrid()
         {
             IEnumerable<TaskItem> query = tasks;
 
-          
             if (cboFilterCategory.SelectedIndex > 0)
                 query = query.Where(x => x.Category == cboFilterCategory.Text);
 
-          
             string term = txtSearch.Text.Trim();
             if (term != "")
                 query = query.Where(x =>
                     x.Description.Contains(term, StringComparison.OrdinalIgnoreCase));
 
-        
             List<TaskItem> shown = query
                 .OrderByDescending(x => x.Date)
                 .ToList();
@@ -248,7 +193,6 @@ namespace WinFormsTaskManagementSystem
             if (dgvTasks.Columns["Date"] is DataGridViewColumn date)
                 date.DefaultCellStyle.Format = "MM/dd/yyyy";
 
-           
             if (dgvTasks.Columns["Notes"] is DataGridViewColumn notes)
             {
                 notes.Visible = true;
@@ -257,23 +201,17 @@ namespace WinFormsTaskManagementSystem
             }
         }
 
-        private void MarkDirty()
-        {
-            isDirty = true;
-            UpdateTitle();
-        }
-
         private void UpdateTitle()
         {
-            string name = currentFile == null ? "Untitled" : Path.GetFileName(currentFile);
-            this.Text = "Task Management System - " + name + (isDirty ? "*" : "");
+            string who = UserStore.CurrentFullName ?? "";
+            this.Text = who == "" ? "Task Management System" : "Task Management System - " + who;
         }
 
-       
         private void tsbAddTask_Click(object sender, EventArgs e)
         {
             AddTask(sender, e);
         }
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -295,5 +233,11 @@ namespace WinFormsTaskManagementSystem
             ShowTime();
         }
 
+        private void tsbRefreshTask_Click(object sender, EventArgs e)
+        {
+            LoadTasks();
+            RefreshGrid();
+            tslStatus.Text = "Tasks refreshed.";
+        }
     }
 }

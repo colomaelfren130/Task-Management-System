@@ -42,7 +42,7 @@
             tsbAddTask = new ToolStripButton();
             tsbUpdateTask = new ToolStripButton();
             tsbDeleteTask = new ToolStripButton();
-            tsbSaveTask = new ToolStripButton();
+            tsbRefreshTask = new ToolStripButton();
             dgvTasks = new DataGridView();
             tslCount = new Label();
             label2 = new Label();
@@ -122,7 +122,7 @@
             // toolStrip1
             // 
             toolStrip1.ImageScalingSize = new Size(20, 20);
-            toolStrip1.Items.AddRange(new ToolStripItem[] { tsbAddTask, tsbUpdateTask, tsbDeleteTask, tsbSaveTask });
+            toolStrip1.Items.AddRange(new ToolStripItem[] { tsbAddTask, tsbUpdateTask, tsbDeleteTask, tsbRefreshTask });
             toolStrip1.Location = new Point(0, 28);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new Size(882, 27);
@@ -157,14 +157,15 @@
             tsbDeleteTask.Size = new Size(88, 24);
             tsbDeleteTask.Text = "&Delete Task";
             // 
-            // tsbSaveTask
+            // tsbRefreshTask
             // 
-            tsbSaveTask.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            tsbSaveTask.Image = (Image)resources.GetObject("tsbSaveTask.Image");
-            tsbSaveTask.ImageTransparentColor = Color.Magenta;
-            tsbSaveTask.Name = "tsbSaveTask";
-            tsbSaveTask.Size = new Size(75, 24);
-            tsbSaveTask.Text = "&Save Task";
+            tsbRefreshTask.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            tsbRefreshTask.Image = (Image)resources.GetObject("tsbRefreshTask.Image");
+            tsbRefreshTask.ImageTransparentColor = Color.Magenta;
+            tsbRefreshTask.Name = "tsbRefreshTask";
+            tsbRefreshTask.Size = new Size(93, 24);
+            tsbRefreshTask.Text = "&Refresh Task";
+            tsbRefreshTask.Click += tsbRefreshTask_Click;
             // 
             // dgvTasks
             // 
@@ -319,7 +320,7 @@
         private ToolStripButton tsbAddTask;
         private ToolStripButton tsbUpdateTask;
         private ToolStripButton tsbDeleteTask;
-        private ToolStripButton tsbSaveTask;
+        private ToolStripButton tsbRefreshTask;
         private DataGridView dgvTasks;
         private Label tslCount;
         private Label label2;

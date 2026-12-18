@@ -145,6 +145,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(630, 537);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
@@ -156,6 +157,7 @@
             Controls.Add(txtDescription);
             Controls.Add(dtpDate);
             Controls.Add(lblDate);
+            ForeColor = SystemColors.ControlText;
             Name = "AddTaskForm";
             Text = "AddTaskForm";
             Load += AddTaskForm_Load;

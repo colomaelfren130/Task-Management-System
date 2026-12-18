@@ -92,7 +92,7 @@ namespace WinFormsTaskManagementSystem
                 MessageBox.Show("Could not create the account.\n" + ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            MessageBox.Show("Saved to:\n" + UserStore.GetFilePath(), "Debug");
+          
         }
 
         private void chkShowPassword_CheckedChanged_1(object sender, EventArgs e)
@@ -104,8 +104,13 @@ namespace WinFormsTaskManagementSystem
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            DialogResult = DialogResult.Cancel;  
+            DialogResult = DialogResult.Cancel;
             Close();
+        }
+
+        private void SignUpForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

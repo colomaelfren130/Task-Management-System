@@ -193,6 +193,7 @@
             Controls.Add(txtUsername);
             Name = "SignUpForm";
             Text = "SignUpForm";
+            Load += SignUpForm_Load;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider2).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider3).EndInit();
